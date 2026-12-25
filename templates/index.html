@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <input type="file" id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" class="fill"/></svg>
+      <h1>Image Lab</h1>
+    </div>
+    <p id="fileName">No image open</p>
+    <div class="actions">
+      <button class="btn" id="open">Open image</button>
+      <a class="btn primary disabled" id="download" download="result.png">Download result</a>
+    </div>
+  </header>
+
+  <main>
+    <nav id="tools" aria-label="What do you want to do?"></nav>
+
+    <section id="viewer">
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="View">
+          <button id="viewSplit" class="on">Side by side</button>
+          <button id="viewCompare" disabled>Compare slider</button>
+        </div>
+        <span id="status" role="status"></span>
+      </div>
+      <p id="error" role="alert" hidden></p>
+
+      <div id="canvas">
+        <button id="drop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0 -5 5m5-5 5 5M4 17v3h16v-3"/></svg>
+          <strong>Drop an image here</strong>
+          <span>or click to choose a JPG or PNG</span>
+        </button>
+
+        <div id="split" hidden>
+          <figure>
+            <figcaption>Original <small id="originalInfo"></small></figcaption>
+            <div class="stage"><div class="wrap">
+              <img id="original" alt="Original image">
+              <div id="points"></div>
+            </div></div>
+          </figure>
+          <figure>
+            <figcaption>Result <small id="resultInfo"></small></figcaption>
+            <div class="stage">
+              <span id="resultEmpty">Choose a tool, then press Apply</span>
+              <img id="result" alt="Result image" hidden>
+            </div>
+          </figure>
+        </div>
+
+        <div id="compare" hidden>
+          <div class="wrap">
+            <img id="cmpResult" alt="Result image">
+            <img id="cmpOriginal" alt="Original image">
+            <div id="divider"></div>
+            <span class="tag left">Original</span><span class="tag right">Result</span>
+            <input type="range" id="position" min="0" max="100" value="50" aria-label="Comparison position">
+          </div>
+        </div>
+        <span class="spinner" id="spinner" hidden></span>
+      </div>
+    </section>
+
+    <aside>
+      <div>
+        <h2 id="toolName"></h2>
+        <p class="hint" id="hint"></p>
+      </div>
+      <div id="sliders"></div>
+      <div id="knnTools" hidden>
+        <p class="hint">Pick a class, then click that color on the original image. Use at least 2 classes.</p>
+        <div class="classes" id="classButtons"></div>
+        <button class="link" id="clearPoints">Clear points</button>
+      </div>
+      <button class="btn primary" id="apply" disabled>Apply</button>
+      <button class="btn" id="addStep" disabled>Add as step and continue</button>
+
+      <div id="chainBox" hidden>
+        <h3>Steps applied before this one</h3>
+        <ol id="chain"></ol>
+      </div>
+
+      <div class="noise">
+        <h3>Test with noise</h3>
+        <div class="pair">
+          <button class="btn" id="noiseSp" disabled>Salt &amp; pepper</button>
+          <button class="btn" id="noiseGauss" disabled>Grain</button>
+        </div>
+        <button class="link" id="restore" hidden>Remove added noise</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
